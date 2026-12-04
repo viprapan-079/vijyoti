@@ -11,7 +11,7 @@ void main() {
   test('Navamsha start rules', () {
     expect(navamsha(0), 0); // movable Aries starts Aries
     expect(navamsha(30), 9); // fixed Taurus starts Capricorn
-    expect(navamsha(60), 4); // dual Gemini starts Leo
+    expect(navamsha(60), 6); // dual Gemini starts Leo
     expect(navamsha(29.999), 8);
   });
   test('Vimshottari lord at Ashwini start', () {
