@@ -1,36 +1,48 @@
+
 name: Test and Build Offline Jyotishya APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   android:
     runs-on: ubuntu-latest
-    permissions:A
+
+    permissions:
       contents: read
+
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
       - name: Generate Android scaffold
         run: flutter create --platforms android --project-name jyotishya_kundali .
+
       - name: Install dependencies
         run: flutter pub get
+
       - name: Static analysis
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
       - name: Run automated tests
         run: flutter test --reporter expanded
+
       - name: Build release APK
         run: flutter build apk --release
-      - name: Verify APK exists and is nonempty
+
+      - name: Verify APK
         run: test -s build/app/outputs/flutter-apk/app-release.apk
-      - name: Upload verified-build APK
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: jyotishya-android-apk
